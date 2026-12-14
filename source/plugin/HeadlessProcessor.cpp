@@ -674,8 +674,10 @@ namespace retromulator
 
     HeadlessProcessor::HeadlessProcessor()
         : pluginLib::Processor(
+            // An instrument with no audio input, as the Matrix-1000 is. Hosts that run an
+            // Audio Unit out of process (Logic, GarageBand) render nothing from one whose
+            // input bus they leave unconnected, which some audio interfaces lead them to do.
             BusesProperties()
-                .withInput ("Input",  juce::AudioChannelSet::stereo(), false)
                 .withOutput("Output", juce::AudioChannelSet::stereo(), true),
             pluginLib::Processor::Properties{
                 "MTRX-1K",       // name

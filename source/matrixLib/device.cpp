@@ -1201,6 +1201,13 @@ namespace matrixLib
 			return true;
 		}
 
+		// The firmware answers Oberheim SysEx only, and every other message still has to pass
+		// its UART. Logic and GarageBand send an Audio Unit instrument the master volume and a
+		// MIDI Tuning Standard dump, hundreds of each a second: they queued up ahead of the
+		// notes, which were heard late or not at all and stayed held.
+		if(sx.size() > 1 && sx[0] == 0xf0 && sx[1] != patch::IdOberheim)
+			return true;
+
 		if(_ev.sysex.empty() && _ev.a == 0xf8)
 		{
 			// MIDI clock, 24 per quarter note: the tempo is taken over a whole beat

@@ -43,7 +43,7 @@ Where the original moves a pitch or a control voltage in audible steps, about 75
 
 ## Status
 
-Version 1.0.0, November 2026. Built and tested on Windows 11 as a VST3 in Cubase 15 and as a standalone app. On macOS (Apple Silicon) the VST3, the Audio Unit and the standalone app build with `build_mac.sh`; the Audio Unit passes Apple's validation (`auval`), and the instrument was tried with the firmware as a standalone app and as a VST3 in Cubase AI. The build files for Linux come from Retromulator and have not been tried with this version.
+Version 1.0.1, December 2026. The Audio Unit has no audio input any more: Logic and GarageBand, which run it in a process of their own, left the input of 1.0.0 unconnected with some audio interfaces and played nothing. Notes no longer arrive late or stay held in Logic and GarageBand: the master volume and MIDI Tuning Standard messages they send an Audio Unit hundreds of times a second are left out, as the Matrix-1000 has no use for them. Built and tested on Windows 11 as a VST3 in Cubase 15 and as a standalone app. On macOS (Apple Silicon) the VST3, the Audio Unit and the standalone app build with `build_mac.sh`; the Audio Unit passes Apple's validation (`auval`), and the instrument was tried with the firmware as a standalone app and as a VST3 in Cubase AI. The build files for Linux come from Retromulator and have not been tried with this version.
 
 ## Firmware
 

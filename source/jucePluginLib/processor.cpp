@@ -549,8 +549,9 @@ namespace pluginLib
 	    if (_busesLayout.getMainOutputChannelSet() != juce::AudioChannelSet::stereo())
 	        return false;
 
-	    // This checks if the input is stereo
-	    if (_busesLayout.getMainInputChannelSet() != juce::AudioChannelSet::stereo())
+	    // The input, where there is one, is stereo; an instrument may have none
+	    const auto input = _busesLayout.getMainInputChannelSet();
+	    if (!input.isDisabled() && input != juce::AudioChannelSet::stereo())
 	        return false;
 
 	    return true;
@@ -678,6 +679,13 @@ namespace pluginLib
 							ev.sysex.erase(ev.sysex.begin());
 					}
 				}
+
+				// Universal SysEx is for the host's own use: Logic and GarageBand send an Audio
+				// Unit instrument the master volume and a MIDI Tuning Standard dump, hundreds of
+				// each a second. Neither the synth nor the editor reads them, and passed on they
+				// held up the notes behind them.
+				if(ev.sysex.size() > 1 && ev.sysex[0] == 0xf0 && (ev.sysex[1] == 0x7e || ev.sysex[1] == 0x7f))
+					continue;
 			}
 			else
 			{

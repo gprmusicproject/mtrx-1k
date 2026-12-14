@@ -8,7 +8,7 @@ if(MSVC OR WIN32)
 	set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
 
-project(Retromulator VERSION 1.0.0 LANGUAGES C CXX)
+project(Retromulator VERSION 1.0.1 LANGUAGES C CXX)
 
 # shown after the number in the About page; the file versions of Windows take numbers only
 set(MTRX_VERSION_SUFFIX "")

@@ -675,7 +675,19 @@ namespace retromulator
         const auto type = m_proc.getSynthType();
         const juce::File synthFolder(HeadlessProcessor::getSynthDataFolder(type));
 
-        if(isAkaiSampler(type))
+        // The lists fill once the core is up, seconds after a host first loads the plugin:
+        // until then the menus say so, rather than staying blank and not opening.
+        const bool booting = m_proc.m_isBooting.load();
+        const juce::String noChoices = booting ? juce::String(juce::CharPointer_UTF8("Starting\xe2\x80\xa6")) : TRANS("(no choices)");
+        m_bankCombo.setTextWhenNoChoicesAvailable(noChoices);
+        m_progCombo.setTextWhenNoChoicesAvailable(noChoices);
+
+        if(booting)
+        {
+            m_bankCombo.setTextWhenNothingSelected(noChoices);
+            m_progCombo.setTextWhenNothingSelected(noChoices);
+        }
+        else if(isAkaiSampler(type))
         {
             m_bankCombo.setTextWhenNothingSelected("No Bank");
             m_progCombo.setTextWhenNothingSelected("No Preset");
