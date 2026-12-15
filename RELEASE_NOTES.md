@@ -22,7 +22,7 @@ A bug-fix release for the Audio Unit on macOS. If you play MTRX-1K in Logic Pro,
 ### Downloads
 
 - **macOS (Apple Silicon, macOS 11 or later):** `MTRX-1K_1.0.1_macOS.pkg`. It installs over 1.0.0 and contains the VST3, the Audio Unit, the standalone app, the user manual (version 1.0.1) and the GPR Music Project Signature bank. As before, you need your own Matrix-1000 firmware.
-- **Windows:** no new Windows build yet. Both problems were found with the Audio Unit in macOS hosts. The changes to the source apply to Windows too, and they will come with the next Windows build.
+- **Windows:** `MTRX-1K_1.0.1_Setup.exe`. It installs over 1.0.0 and contains the VST3, the standalone app, the user manual (version 1.0.1) and the GPR Music Project Signature bank. Both problems were found with the Audio Unit in macOS hosts and were not seen on Windows. The changes come to Windows all the same: the VST3 and the standalone app have no audio input any more, and only Oberheim SysEx reaches the emulated firmware.
 
 ## 1.0.0 — November 2026
 
